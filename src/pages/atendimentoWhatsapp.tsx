@@ -6,7 +6,7 @@ export default function AtendimentoWhatsapp() {
   const [searchParams] = useSearchParams();
   const [countdown, setCountdown] = useState(5);
 
-  const whatsappNumber = '5519993261388';
+  const whatsappNumber = '551991480117';
   const msg = searchParams.get('msg') || '';
   const encodedMsg = encodeURIComponent(msg);
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
