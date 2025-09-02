@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
 
 interface HeroSectionProps {
   onShowMascotPopup?: () => void;
@@ -9,6 +10,7 @@ interface HeroSectionProps {
 
 const HeroSection = ({ onShowMascotPopup }: HeroSectionProps) => {
   const [secondsAgo, setSecondsAgo] = useState(0);
+  const navigate = useNavigate();
 
   // Atualiza o contador automaticamente
   useEffect(() => {
@@ -17,6 +19,14 @@ const HeroSection = ({ onShowMascotPopup }: HeroSectionProps) => {
     }, 6000);
     return () => clearInterval(timer);
   }, []);
+
+  // Mensagem padrão para WhatsApp
+  const whatsappMsg = 'Olá, tudo bem? Vim através do site e gostaria de solicitar um orçamento personalizado.';
+
+  // Redireciona para a página de atendimento
+  const handleRedirect = () => {
+    navigate(`/atendimentoWhatsapp?msg=${encodeURIComponent(whatsappMsg)}`);
+  };
 
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden rounded-b-3xl">
@@ -66,7 +76,6 @@ const HeroSection = ({ onShowMascotPopup }: HeroSectionProps) => {
         {/* Bloco do botão com status sobreposto */}
         <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
           <div className="w-full max-w-xs sm:max-w-md mx-auto mb-24 sm:mb-48">
-            {/* Container isolado para botão + efeitos */}
             <div className="relative">
               {/* Efeitos visuais do botão */}
               <div className="absolute -inset-3 bg-[#25D366] rounded-full blur opacity-75 animate-pulse" />
@@ -80,41 +89,33 @@ const HeroSection = ({ onShowMascotPopup }: HeroSectionProps) => {
                 style={{ animationDelay: '600ms' }}
               />
 
-              {/* BOTÃO COM LINK */}
-              <a
-                href="https://hazap.com.br/vendas/atendimentoWhatsapp?msg=Ol%C3%A1%2C%20tudo%20bem%3F%20Vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block relative z-10"
+              {/* BOTÃO COM REDIRECIONAMENTO */}
+              <Button
+                size="lg"
+                onClick={handleRedirect}
+                className="w-full text-lg sm:text-xl font-bold bg-gradient-to-r from-[#25D366] to-[#25D366] hover:from-[#25D366] hover:to-[#25D366] px-7 py-7 sm:px-8 sm:py-8 rounded-full border-1 border-[#25D366] shadow-xl transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3 relative z-10"
               >
-                <Button
-                  size="lg"
-                  className="w-full text-lg sm:text-xl font-bold bg-gradient-to-r from-[#25D366] to-[#25D366] hover:from-[#25D366] hover:to-[#25D366] px-7 py-7 sm:px-8 sm:py-8 rounded-full border-1 border-[#25D366] shadow-xl transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3"
-                >
-                  <div className="bg-white rounded-full p-1 sm:p-2 mr-2 flex items-center justify-center">
-                    <img
-                      src="/vendas/wpp.svg"
-                      alt="WhatsApp Hazap"
-                      className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
-                    />
-                  </div>
+                <div className="bg-white rounded-full p-1 sm:p-2 mr-2 flex items-center justify-center">
+                  <img
+                    src="/vendas/wpp.svg"
+                    alt="WhatsApp Hazap"
+                    className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+                  />
+                </div>
 
-                  <div className="flex flex-col items-start">
-                    <span className="text-xs sm:text-sm text-black font-normal">
-                      Atendimento em 2 minutos
-                    </span>
-                    <span className="text-base mb-2 sm:text-lg text-black font-bold">
-                      FALAR COM ESPECIALISTA
-                    </span>
-                  </div>
-                </Button>
-              </a>
+                <div className="flex flex-col items-start">
+                  <span className="text-xs sm:text-sm text-black font-normal">
+                    Atendimento em 2 minutos
+                  </span>
+                  <span className="text-base mb-2 sm:text-lg text-black font-bold">
+                    FALAR COM ESPECIALISTA
+                  </span>
+                </div>
+              </Button>
 
-              {/* STATUS SOBREPOSTO AO BOTÃO - VERSÃO RESPONSIVA MELHORADA */}
+              {/* STATUS SOBREPOSTO AO BOTÃO */}
               <div className="absolute top-12 sm:top-10 md:top-12 left-0 right-0 z-20 px-2 sm:px-4 md:px-6">
                 <div className="mx-auto w-[85%] sm:w-[75%] md:w-[70%] max-w-xs sm:max-w-sm flex flex-col items-center bg-white text-black px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium shadow-md border border-green-300">
-                  
-                  {/* Linha com bolinha + especialistas */}
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <div className="relative flex items-center">
                       <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">

@@ -6,18 +6,26 @@ export default function AtendimentoWhatsapp() {
   const [searchParams] = useSearchParams();
   const [countdown, setCountdown] = useState(5);
 
-  const whatsappNumber = '551991480117';
-  const msg = searchParams.get('msg') || '';
+  // Número do WhatsApp completo (Brasil +55, DDD 19)
+  const whatsappNumber = '5519991480117';
+
+  // Captura a mensagem da URL e codifica
+  const msg = searchParams.get('msg') || 'Olá, tudo bem? Vim através do site e gostaria de solicitar um orçamento personalizado';
   const encodedMsg = encodeURIComponent(msg);
+
+  // URL final para WhatsApp
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
 
   useEffect(() => {
+    // Se não houver mensagem, não redireciona
     if (!msg) return;
 
+    // Redirecionamento automático após 3 segundos
     const timerRedirect = setTimeout(() => {
       window.location.href = whatsappUrl;
     }, 3000);
 
+    // Contagem regressiva visual
     const timerCountdown = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {
@@ -83,7 +91,7 @@ export default function AtendimentoWhatsapp() {
         </a>
       </section>
 
-      {/* Rodapé opcional para reforçar confiança */}
+      {/* Rodapé */}
       <footer className="fixed bottom-4 left-0 w-full text-center text-xs text-gray-500 z-20 px-4">
         Atendimento 100% seguro e confidencial
       </footer>
